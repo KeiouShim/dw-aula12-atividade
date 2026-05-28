@@ -1,0 +1,77 @@
+{
+  "paths": {
+    "/courses": {
+      "get": {
+        "summary": "Listar todos os cursos",
+        "description": "Retorna uma lista de todos os cursos cadastrados no sistema.",
+        "tags": ["Cursos"],
+        "responses": {
+          "200": {
+            "description": "Lista de cursos retornada com sucesso."
+          }
+        }
+      },
+      "post": {
+        "summary": "Criar um novo curso",
+        "description": "Envia dados para cadastrar um novo curso.",
+        "tags": ["Cursos"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "Desenvolvimento Web" },
+                  "carga_horaria": { "type": "integer", "example": 40 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Curso criado com sucesso." }
+        }
+      }
+    },
+    "/courses/{id}": {
+      "get": {
+        "summary": "Visualizar um curso específico",
+        "tags": ["Cursos"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID do curso",
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Dados do curso retornados." },
+          "404": { "description": "Curso não encontrado." }
+        }
+      },
+      "put": {
+        "summary": "Atualizar um curso",
+        "tags": ["Cursos"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Curso atualizado com sucesso." }
+        }
+      },
+      "delete": {
+        "summary": "Remover um curso",
+        "tags": ["Cursos"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Curso removido com sucesso." }
+        }
+      }
+    }
+  }
+}

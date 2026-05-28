@@ -20,6 +20,8 @@ import AuthMiddleware from '../app/Http/Middlewares/AuthMiddleware.js';
 import SwaggerDoc from '../app/Http/SwaggerDoc.js';
 
 const router = Router();
+router.use('/courses', (req, res, next) => LogMiddleware.handle(req, res, next));
+const LogMiddleware = require('../app/Http/Middlewares/LogMiddleware');
 
 /**
  * Middleware para parsear requisições com Content-Type: application/json
